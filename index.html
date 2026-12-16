@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+    content="Babatunde Francis Ijiyefa - Nigeria-based aspiring Front-End Developer specialising in HTML, CSS and JavaScript. Open to remote opportunities.">
+
+  <title>Babatunde Francis Ijiyefa | Front-End Developer</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1120;
+      color: #f1f5f9;
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    header {
+      background: #111b2e;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #26344a;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 75px;
+    }
+
+    .logo {
+      color: #60a5fa;
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: #60a5fa; }
+
+    .hero {
+      padding: 100px 0;
+      background: radial-gradient(
+        circle at 80% 20%, #253c6540, transparent 50%
+      );
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .tag {
+      color: #60a5fa;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 62px);
+      line-height: 1.15;
+      margin: 20px 0;
+    }
+
+    h1 span { color: #60a5fa; }
+
+    .hero p, .muted {
+      color: #a5b4c7;
+    }
+
+    .profile-photo {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 25px;
+      border: 3px solid #60a5fa;
+      box-shadow: 0 15px 45px #0006;
+    }
+
+    .availability {
+      display: inline-block;
+      color: #6ee7b7;
+      border: 1px solid #287b60;
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-top: 20px;
+      font-size: 13px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+
+    .primary {
+      background: #60a5fa;
+      color: #08111f;
+    }
+
+    .outline {
+      border: 1px solid #60a5fa;
+      color: #60a5fa;
+    }
+
+    section { padding: 80px 0; }
+
+    .section-title {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: #a5b4c7;
+      margin-bottom: 35px;
+    }
+
+    .panel, .card {
+      background: #131d30;
+      border: 1px solid #26344a;
+      border-radius: 15px;
+      padding: 28px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 25px;
+    }
+
+    .info p { margin: 9px 0; }
+
+    .highlight { color: #60a5fa; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card h3 {
+      color: #60a5fa;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #a5b4c7;
+      font-size: 14px;
+    }
+
+    .skill-level {
+      display: inline-block;
+      margin-top: 15px;
+      font-size: 12px;
+      color: #93c5fd;
+      background: #1e3a5f;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .project-status {
+      color: #fbbf24;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    .timeline {
+      border-left: 3px solid #60a5fa;
+      padding-left: 25px;
+    }
+
+    .timeline-item { margin-bottom: 25px; }
+
+    .timeline-item p { color: #a5b4c7; }
+
+    .contact {
+      text-align: center;
+      background: linear-gradient(120deg, #162b4a, #202044);
+      padding: 55px 25px;
+      border-radius: 20px;
+    }
+
+    .contact p {
+      max-width: 600px;
+      margin: 15px auto;
+      color: #a5b4c7;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .socials a { color: #60a5fa; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #a5b4c7;
+      font-size: 13px;
+    }
+
+    @media(max-width: 750px) {
+      .hero-content, .about-grid, .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-photo {
+        max-width: 260px;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
+        flex-wrap: wrap;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 0;
+        gap: 12px;
+      }
+
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#home">BFI.</a>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+
+    <div>
+      <div class="tag">Hello, I'm</div>
+
+      <h1>Babatunde Francis <span>Ijiyefa</span></h1>
+
+      <h2>Junior Front-End Developer</h2>
+
+      <p>
+        I'm an aspiring Front-End Developer based in Nigeria,
+        passionate about building clean, responsive and
+        user-friendly websites using HTML, CSS and JavaScript.
+
+        I'm continuously learning, developing practical projects
+        and preparing to contribute to a professional development team.
+      </p>
+
+      <div class="availability">
+        ● Open to entry-level remote opportunities
+      </div>
+
+      <div class="buttons">
+        <a href="#projects" class="btn primary">View My Projects</a>
+
+        <a href="mailto:ijiyefababatunde@gmail.com"
+           class="btn outline">Contact Me</a>
+      </div>
+    </div>
+
+    <div>
+      <!-- Replace profile.jpg with your actual photograph -->
+      <img
+        src="profile.jpg"
+        alt="Babatunde Francis Ijiyefa"
+        class="profile-photo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+      >
+
+      <div style="
+        display:none;
+        width:100%;
+        max-width:320px;
+        aspect-ratio:4/5;
+        border-radius:25px;
+        background:#1e3a5f;
+        place-items:center;
+        color:#93c5fd;
+        font-size:60px;
+        font-weight:bold;
+      ">BFI</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">Get to know me.</p>
+
+    <div class="about-grid">
+
+      <div class="panel">
+        <h3>My Story</h3>
+        <br>
+
+        <p class="muted">
+          My name is Babatunde Francis Ijiyefa. I am an aspiring
+          Front-End Developer from Nigeria with a strong interest
+          in website development and technology.
+        </p>
+        <br>
+
+        <p class="muted">
+          I am currently building my foundation in HTML, CSS
+          and JavaScript. I enjoy learning how websites work
+          and transforming ideas into functional digital experiences.
+        </p>
+        <br>
+
+        <p class="muted">
+          My goal is to gain practical experience, collaborate
+          with experienced developers and secure an entry-level
+          remote opportunity where I can learn, contribute and grow.
+        </p>
+      </div>
+
+      <div class="panel info">
+        <h3>Quick Information</h3>
+        <br>
+        <p><span class="highlight">Name:</span> Babatunde Francis Ijiyefa</p>
+        <p><span class="highlight">Location:</span> Qatar 🇶🇦</p>
+        <p><span class="highlight">Role:</span> Junior Front-End Developer</p>
+        <p><span class="highlight">Level:</span> Beginner</p>
+        <p><span class="highlight">Work:</span> Remote / Worldwide</p>
+        <p><span class="highlight">Languages:</span> HTML, CSS, JavaScript</p>
+        <p><span class="highlight">Email:</span> ijiyefababatunde@gmail.com</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">My Technical Skills</h2>
+
+    <p class="section-subtitle">
+      Technologies I'm currently learning and practising.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>HTML5</h3>
+        <p>
+          Learning semantic HTML, page structure,
+          forms and accessible web content.
+        </p>
+        <span class="skill-level">Currently learning</span>
+      </div>
+
+      <div class="card">
+        <h3>CSS3</h3>
+        <p>
+          Learning styling, Flexbox, Grid,
+          responsive layouts and modern design.
+        </p>
+        <span class="skill-level">Currently learning</span>
+      </div>
+
+      <div class="card">
+        <h3>JavaScript</h3>
+        <p>
+          Developing knowledge of variables, functions,
+          DOM manipulation and interactive websites.
+        </p>
+        <span class="skill-level">Currently learning</span>
+      </div>
+
+      <div class="card">
+        <h3>Responsive Design</h3>
+        <p>
+          Practising layouts that adapt to mobile,
+          tablet and desktop screens.
+        </p>
+        <span class="skill-level">Learning</span>
+      </div>
+
+      <div class="card">
+        <h3>Git & GitHub</h3>
+        <p>
+          Developing version control skills
+          and learning to manage code repositories.
+        </p>
+        <span class="skill-level">Developing</span>
+      </div>
+
+      <div class="card">
+        <h3>Problem Solving</h3>
+        <p>
+          Building logical thinking and practical
+          coding skills through exercises.
+        </p>
+        <span class="skill-level">Developing</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">My Projects</h2>
+
+    <p class="section-subtitle">
+      Practical projects demonstrating my development journey.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Personal Portfolio</h3>
+        <p>
+          A responsive personal website introducing my
+          skills, background and career goals.
+        </p>
+        <div class="project-status">
+          Current portfolio project
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>To-Do List App</h3>
+        <p>
+          A task management application to practise
+          JavaScript, DOM manipulation and local storage.
+        </p>
+        <div class="project-status">Planned project</div>
+      </div>
+
+      <div class="card">
+        <h3>Responsive Landing Page</h3>
+        <p>
+          A modern business landing page demonstrating
+          HTML structure, CSS styling and responsive design.
+        </p>
+        <div class="project-status">Planned project</div>
+      </div>
+
+    </div>
+
+    <div class="buttons">
+      <a class="btn primary"
+         href="https://github.com/Papi-Dre"
+         target="_blank" rel="noopener noreferrer">
+        Explore My GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="container">
+    <h2 class="section-title">My Career Journey</h2>
+
+    <p class="section-subtitle">
+      Growing one project and one lesson at a time.
+    </p>
+
+    <div class="panel timeline">
+
+      <div class="timeline-item">
+        <h3>Learning the Fundamentals</h3>
+        <p>
+          Building my foundation in HTML, CSS and JavaScript.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Building Practical Projects</h3>
+        <p>
+          Applying my knowledge through personal projects
+          and hands-on practice.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Seeking Professional Experience</h3>
+        <p>
+          Looking for junior developer positions,
+          remote internships and opportunities to collaborate.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact">
+
+      <h2 class="section-title">Let's Work Together</h2>
+
+      <p>
+        I'm interested in entry-level Front-End Developer
+        positions, remote internships, mentorship and
+        collaborative projects.
+
+        If you have an opportunity, I'd love to connect.
+      </p>
+
+      <a class="btn primary"
+         href="mailto:ijiyefababatunde@gmail.com">
+        Send Me an Email
+      </a>
+
+      <div class="socials">
+        <a href="https://github.com/Papi-Dre"
+           target="_blank" rel="noopener noreferrer">GitHub</a>
+
+        <a href="https://www.linkedin.com/in/ijiyefa-babatunde-528137194"
+           target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+        <a href="mailto:ijiyefababatunde@gmail.com">Email</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>
+    © <span id="year"></span> Babatunde Francis Ijiyefa.
+    Built with HTML, CSS and JavaScript.
+  </p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
